@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cadence — Don't type, just speak.</title>
+<meta name="description" content="Voice-to-text AI dictation that turns natural speech into clear, polished writing in every app." />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+<div class="topbar">
+  <span>Cadence Notetaker is now available for mobile &amp; desktop.</span>
+  <a href="#download">Try for free &rsaquo;</a>
+</div>
+
+<div class="nav-wrap">
+  <header class="nav">
+    <div class="nav__left">
+      <a class="nav__brand" href="#top" aria-label="Cadence home">
+        <span class="nav__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span>Cadence</span>
+      </a>
+      <div class="mode-switch" role="tablist" aria-label="Mode">
+        <button class="is-active" data-mode="dictation" type="button">Dictation</button>
+        <button data-mode="notetaker" type="button">Notetaker</button>
+      </div>
+    </div>
+
+    <div class="nav__right">
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#workflow">Workflow</a>
+        <a href="#features">Features</a>
+        <a href="#engine">Engine</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn-dawn btn-dawn--sm" href="#download">Download for free</a>
+      <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <div class="nav__sheet" id="navSheet">
+    <a href="#workflow">Workflow</a>
+    <a href="#features">Features</a>
+    <a href="#engine">Engine</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</div>
+
+<main id="top">
+  <!-- ── 1. HERO + DUAL SVG MARQUEE + 20-BAR WAVEFORM PILL ── -->
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow" id="heroEyebrow">CADENCE DICTATION</p>
+      <h1 class="h1">Don't type,<br /><em>just speak.</em></h1>
+      <p class="lead hero__sub" id="heroSub">Voice-to-text AI that turns natural speech into clear, polished writing in every app.</p>
+      <a class="btn-dawn" href="#download" id="download">Download for free</a>
+      <p class="hero__meta">Available on Mac, Windows, iPhone, and Android</p>
+    </div>
+
+    <div class="hero-arcs" aria-hidden="true">
+      <svg class="hero-arcs__svg" viewBox="0 0 1440 184" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <path id="arcLeftPath" d="M -120 110 C 180 56, 460 154, 720 132" />
+          <path id="arcRightPath" d="M 720 132 C 980 120, 1260 76, 1560 56" />
+          <clipPath id="rightOnly">
+            <rect x="720" y="0" width="880" height="220" />
+          </clipPath>
+        </defs>
+
+        <!-- left gray incoming raw voice arc (35s linear) -->
+        <text class="arc-gray-text" dominant-baseline="central">
+          <textPath id="arcGrayTP" href="#arcLeftPath" startOffset="-420">
+            <tspan class="chunk">...um can you check in with them and see if the notes from yesterday's meeting were sent out, or if they're still waiting? I think Jordan mentioned it but didn't confirm, and now&#160;&#160;</tspan>
+            <tspan>...um can you check in with them and see if the notes from yesterday's meeting were sent out, or if they're still waiting? I think Jordan mentioned it but didn't confirm, and now&#160;&#160;</tspan>
+            <tspan>...um can you check in with them and see if the notes from yesterday's meeting were sent out, or if they're still waiting? I think Jordan mentioned it but didn't confirm, and now&#160;&#160;</tspan>
+          </textPath>
+        </text>
+
+        <!-- right black ribbon outgoing clean text (50s linear) -->
+        <g clip-path="url(#rightOnly)">
+          <use href="#arcRightPath" fill="none" stroke="#1A1A1A" stroke-width="38" stroke-linecap="round" />
+          <text class="arc-dark-text" dominant-baseline="central">
+            <textPath id="arcDarkTP" href="#arcRightPath" startOffset="-200">
+              <tspan class="chunk">were sent out, or if they're still waiting? I think Jordan mentioned it, but didn't confirm — let's follow up before noon.&#160;&#160;&#160;</tspan>
+              <tspan>were sent out, or if they're still waiting? I think Jordan mentioned it, but didn't confirm — let's follow up before noon.&#160;&#160;&#160;</tspan>
+              <tspan>were sent out, or if they're still waiting? I think Jordan mentioned it, but didn't confirm — let's follow up before noon.&#160;&#160;&#160;</tspan>
+            </textPath>
+          </text>
+        </g>
+      </svg>
+
+      <div class="hero-pill-wrap">
+        <div class="wave-pill">
+          <div class="wave-pill__bars" id="heroBars"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-arcs-mobile" aria-hidden="true">
+      <p class="mob-arc-raw">...um can you check if the meeting notes were sent out, or if they're still waiting?</p>
+      <div class="wave-pill">
+        <div class="wave-pill__bars">
+          <i style="--hmin:8px;--hmax:28px;--d:0s"></i><i style="--hmin:12px;--hmax:34px;--d:0.1s"></i><i style="--hmin:10px;--hmax:38px;--d:0.2s"></i>
+          <i style="--hmin:14px;--hmax:32px;--d:0.3s"></i><i style="--hmin:9px;--hmax:26px;--d:0.4s"></i><i style="--hmin:13px;--hmax:36px;--d:0.5s"></i>
+          <i style="--hmin:11px;--hmax:30px;--d:0.6s"></i><i style="--hmin:8px;--hmax:24px;--d:0.7s"></i>
+        </div>
+      </div>
+      <div class="mob-arc-black">Were the meeting notes sent out, or are they still waiting?</div>
+    </div>
+  </section>
+
+  <!-- ── 2. LOGO TICKER (40s linear left) ── -->
+  <section class="logos-band" aria-label="Supported tools">
+    <p class="logos-band__label">Works smoothly inside teams using</p>
+    <div class="ticker-viewport">
+      <div class="ticker-track">
+        <span class="ticker-item">Linear</span><span class="ticker-item">Notion</span><span class="ticker-item">Vercel</span><span class="ticker-item">Slack</span>
+        <span class="ticker-item">Cursor</span><span class="ticker-item">Figma</span><span class="ticker-item">Raycast</span><span class="ticker-item">Obsidian</span>
+      </div>
+      <div class="ticker-track" aria-hidden="true">
+        <span class="ticker-item">Linear</span><span class="ticker-item">Notion</span><span class="ticker-item">Vercel</span><span class="ticker-item">Slack</span>
+        <span class="ticker-item">Cursor</span><span class="ticker-item">Figma</span><span class="ticker-item">Raycast</span><span class="ticker-item">Obsidian</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 3. 4X FASTER CONTRAST SECTION ── -->
+  <section class="speed-band">
+    <div class="wrap">
+      <div class="speed-band__head">
+        <h2 class="h2-lg">4x faster <em>than typing</em></h2>
+        <p class="speed-band__sub">Voice that keeps pace with how you think. Draft code prompts, emails, and documents at 220 words a minute instead of 45.</p>
+      </div>
+
+      <div class="speed-cards">
+        <div class="speed-card speed-card--kbd">
+          <div>
+            <p class="speed-card__kicker">Keyboard</p>
+            <p class="speed-card__wpm">45 wpm</p>
+          </div>
+          <p class="speed-card__ghost">Working on it now, give me a minute to type out the rest...</p>
+        </div>
+
+        <div class="speed-card speed-card--flow">
+          <div>
+            <p class="speed-card__kicker">Cadence</p>
+            <p class="speed-card__wpm">220 wpm</p>
+          </div>
+          <div class="speed-ribbon-preview">
+            <p class="speed-ribbon-line">Alright, got the structure ready. Want to check the timeline before lunch?</p>
+            <div class="mini-pill" aria-hidden="true">
+              <i style="--hmin:6px;--hmax:16px;--d:0s"></i><i style="--hmin:10px;--hmax:20px;--d:0.1s"></i><i style="--hmin:8px;--hmax:18px;--d:0.2s"></i>
+              <i style="--hmin:12px;--hmax:22px;--d:0.3s"></i><i style="--hmin:7px;--hmax:15px;--d:0.4s"></i><i style="--hmin:9px;--hmax:19px;--d:0.5s"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 4. PINNED FLOW DEMO (3 chapters + spring chars) ── -->
+  <section class="flow-demo-band" id="workflow">
+    <div class="wrap flow-pin-wrap" id="flowPin">
+      <div class="flow-sticky">
+        <div class="flow-grid">
+          <div class="flow-chapters" role="tablist" aria-label="Dictation chapters">
+            <button class="flow-chap-btn" type="button">Speak naturally</button>
+            <button class="flow-chap-btn is-active" type="button">Edits as you speak</button>
+            <button class="flow-chap-btn" type="button">Use it anywhere</button>
+          </div>
+
+          <div class="flow-stage">
+            <div>
+              <div class="flow-dests">
+                <span class="dest-badge is-active" data-dest="slack">Slack</span>
+                <span class="dest-badge" data-dest="gmail">Gmail</span>
+                <span class="dest-badge" data-dest="cursor">Cursor</span>
+              </div>
+              <p class="flow-transcript">
+                <span class="tok-correction">Hey so um</span> <span class="tok-filler">can you</span> <span class="tok-correction">actually wait</span>
+                <span class="flow-w">can you check if <span class="tok-rep">the the</span> launch slips to <span class="tok-correction">not Friday next Monday</span> because we're still waiting on <span class="tok-filler">uh</span> legal to sign off on <span class="tok-rep">the the</span> new terms page and <span class="tok-filler">uh yeah</span> share a real timeline <span class="tok-rep">by by</span> <span class="tok-correction">end of week sorry</span> Thursday EOD</span>
+              </p>
+            </div>
+
+            <div>
+              <div class="composer-card is-revealed" id="composerCard">
+                <div>
+                  <p class="composer-placeholder">Message...</p>
+                  <p class="composer-polished" id="composerPolished"></p>
+                </div>
+                <div class="composer-foot">
+                  <span>+ &nbsp; Aa &nbsp; Format</span>
+                  <span>Send</span>
+                </div>
+              </div>
+
+              <div class="flow-status-row">
+                <div class="cleaning-pill-wrap">
+                  <div class="cleaning-pill">
+                    <span id="cleaningLabel">Cleaning up...</span>
+                  </div>
+                </div>
+                <div class="grammar-toast is-shown" id="grammarToast">✓ Grammar corrected</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flow-copy">
+            <h3 class="h3" id="flowChapTitle">Cadence edits as you speak</h3>
+            <p id="flowChapDesc">Text that reads like you wrote it, not like you spoke it. Filler words vanish, punctuation lands cleanly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 5. LANGUAGE & PERSONALIZATION FOCUS LIST ── -->
+  <section class="focus-band" id="features">
+    <div class="wrap">
+      <div class="focus-head">
+        <p class="eyebrow">CADENCE MAKES IT EASY</p>
+        <h2 class="h2-md">Built around <em>how you work,</em><br />not how we think you should.</h2>
+      </div>
+
+      <div class="focus-grid">
+        <div class="focus-visual-sticky">
+          <div class="focus-card">
+            <div class="focus-pill" id="focusPill">Language: Deutsch</div>
+            <p class="focus-caption" id="focusCaption">Automatic detection across 100+ languages as you switch mid-day.</p>
+          </div>
+        </div>
+
+        <div class="focus-list">
+          <div class="focus-item is-focus">
+            <h3 class="h3">100+ Languages</h3>
+            <p>Automatically detects and transcribes the language you are speaking, so switching languages stays effortless.</p>
+          </div>
+          <div class="focus-item">
+            <h3 class="h3">Learns your vocabulary</h3>
+            <p>Picks up team names, product terms, and codebase identifiers automatically, or lets you save them once.</p>
+          </div>
+          <div class="focus-item">
+            <h3 class="h3">Save your most used text</h3>
+            <p>Create short voice snippets for links, addresses, and canned replies. Speak the trigger and expand instantly.</p>
+          </div>
+          <div class="focus-item">
+            <h3 class="h3">Make it sound like you</h3>
+            <p>Adapts formatting and tone to each window so quick chats stay casual while client emails stay crisp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 6. PRIVACY & ENGINE SPECS ── -->
+  <section class="wrap">
+    <div class="privacy-box">
+      <div>
+        <h2 class="h2-md">Your voice<br /><em>stays yours.</em></h2>
+      </div>
+      <div>
+        <p>Your audio and transcripts are never sold or shared without consent. Choose zero-retention defaults and keep full control over every recording.</p>
+        <a class="privacy-link" href="#faq">Learn more &rsaquo;</a>
+      </div>
+      <div class="seals">
+        <div class="seal">AES-256<br />Encrypted</div>
+        <div class="seal">Zero Data<br />Training</div>
+        <div class="seal">Private<br />Defaults</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="engine-band" id="engine">
+    <div class="wrap engine-grid">
+      <div class="engine-copy">
+        <p class="eyebrow">BUILT TO UNDERSTAND YOU</p>
+        <h2 class="h2-md">Powered by<br /><em>Canto-style speed</em></h2>
+        <p>Low-latency speech recognition paired with context-aware cleanup turns spoken thought into send-ready prose.</p>
+      </div>
+
+      <div class="engine-list">
+        <div class="engine-row">
+          <span class="engine-ico"><svg class="i" viewBox="0 0 24 24"><path d="M4 17 10 11 14 15 20 7" /></svg></span>
+          <div><h4>Lowest word error rate</h4><p>Handles natural pauses, fast cadences, and mid-sentence course corrections cleanly.</p></div>
+        </div>
+        <div class="engine-row">
+          <span class="engine-ico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg></span>
+          <div><h4>Leading multilingual accuracy</h4><p>Supports 100+ languages across English, Spanish, German, Hindi, Japanese, and more.</p></div>
+        </div>
+        <div class="engine-row">
+          <span class="engine-ico"><svg class="i" viewBox="0 0 24 24"><path d="M7 8h10M7 12h6M5 4h14a2 2 0 0 1 2 2v12l-4-3H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" /></svg></span>
+          <div><h4>Recognizes names and jargon</h4><p>Context clues keep technical terms, teammate names, and acronyms spelled right.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 7. DARK TESTIMONIALS ── -->
+  <section class="stories-band">
+    <div class="wrap">
+      <div class="stories-head">
+        <p class="eyebrow">EARLY ACCESS, REAL WORKFLOWS</p>
+        <h2 class="h2-md">From the first<br /><em>people to use it.</em></h2>
+      </div>
+
+      <article class="story-card">
+        <div class="story-body">
+          <p class="story-name" id="storyName">DANIEL K.</p>
+          <p class="story-role" id="storyRole">Staff Engineer</p>
+          <blockquote class="story-quote" id="storyQuote">"The thought I have becomes my explanation. The gap between thinking through an architecture doc and sharing it collapses."</blockquote>
+        </div>
+        <div class="story-visual" id="storyVisual">DK</div>
+      </article>
+
+      <div class="story-nav" aria-label="Switch quote">
+        <button class="is-active" type="button">Daniel</button>
+        <button type="button">Priya</button>
+        <button type="button">Tomas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 8. SPLIT GREEN / SAND FAQ ── -->
+  <section class="faq-band" id="faq">
+    <div class="wrap">
+      <div class="faq-head">
+        <p class="eyebrow">FAQS</p>
+        <h2 class="h2-md">Good <em>questions.</em></h2>
+      </div>
+
+      <div class="faq-panel">
+        <div class="faq-qs">
+          <h3>Questions</h3>
+          <button class="faq-qbtn is-active" type="button">Will Cadence work in my messages, notes, email, or AI tools?</button>
+          <button class="faq-qbtn" type="button">How is this different from built-in OS dictation?</button>
+          <button class="faq-qbtn" type="button">Does it work across multiple languages?</button>
+          <button class="faq-qbtn" type="button">Can it handle accents or background noise?</button>
+          <button class="faq-qbtn" type="button">How is my voice data handled?</button>
+        </div>
+
+        <div class="faq-ans">
+          <div>
+            <p class="faq-ans-title">Answer</p>
+            <p class="faq-user-q" id="faqUserPrompt">Will Cadence work in my messages, notes, email, or AI tools?</p>
+            <div class="faq-bubble" id="faqBotAnswer">Yes. It works everywhere you write across desktop and mobile without per-app plugins: Gmail, Slack, Notion, Linear, your terminal, VS Code, Cursor, and AI chats.</div>
+            <div class="faq-bot-dot" aria-hidden="true">
+              <svg class="i" viewBox="0 0 24 24"><path d="M5 12v0M9 8v8M13 5v14M17 9v6M21 12v0" /></svg>
+            </div>
+          </div>
+          <p class="eyebrow" id="faqRightTitle">Will Cadence work in my messages, notes, email, or AI tools?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 9. ATMOSPHERIC CTA BANNER ── -->
+  <section class="cta-band">
+    <div class="cta-card">
+      <h2 class="h2-lg">You have a way with<br />words. Now, <em>two.</em></h2>
+      <p>Turn spoken thoughts into writing with Dictation and calls into structured notes with Notetaker, in one lightweight app.</p>
+      <a class="btn-dawn" href="#download">Download for free</a>
+    </div>
+  </section>
+</main>
+
+<!-- ── 10. PRODUCTS + 4-COLUMN FOOTER + ANIMATED WORDMARK ── -->
+<footer class="foot">
+  <div class="wrap">
+    <p class="eyebrow">PRODUCTS</p>
+    <div class="prod-grid">
+      <article class="prod-card">
+        <div class="prod-tile prod-tile--dawn">
+          <div class="mini-pill" aria-hidden="true">
+            <i style="--hmin:6px;--hmax:16px;--d:0s"></i><i style="--hmin:10px;--hmax:20px;--d:0.1s"></i><i style="--hmin:8px;--hmax:18px;--d:0.2s"></i>
+            <i style="--hmin:12px;--hmax:22px;--d:0.3s"></i><i style="--hmin:7px;--hmax:15px;--d:0.4s"></i>
+          </div>
+        </div>
+        <div class="prod-body">
+          <h4>Cadence Dictation</h4>
+          <p>Voice-to-text AI that turns natural speech into clear, polished writing in every app.</p>
+          <a href="#download">Download free &rsaquo;</a>
+        </div>
+      </article>
+
+      <article class="prod-card">
+        <div class="prod-tile prod-tile--fathom">
+          <div class="prod-sheet">
+            <b>Transcript</b>
+            <i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="prod-body">
+          <h4><span>Cadence Notetaker</span><span class="prod-badge">New</span></h4>
+          <p>AI meeting notes accurate enough to act on. Works cleanly across all calls.</p>
+          <a href="#download">Download free &rsaquo;</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h5>Get Started</h5>
+        <ul>
+          <li><a href="#download">Pricing</a></li>
+          <li><a href="#features">Privacy &amp; Security</a></li>
+          <li><a href="#workflow">Interactive Demo</a></li>
+          <li><a href="#faq">Microphone Guide</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Workflows</h5>
+        <ul>
+          <li><a href="#workflow">Developers</a></li>
+          <li><a href="#workflow">Writers</a></li>
+          <li><a href="#workflow">Product Leads</a></li>
+          <li><a href="#workflow">Customer Support</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#engine">Engine Notes</a></li>
+          <li><a href="#features">Snippets Guide</a></li>
+          <li><a href="#faq">Help Center</a></li>
+          <li><a href="#faq">Release Notes</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#top">About</a></li>
+          <li><a href="#top">Careers</a></li>
+          <li><a href="#features">Trust Center</a></li>
+          <li><a href="#faq">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-mark-wrap" aria-hidden="true">
+    <div class="foot-bars">
+      <i style="--d:0s"></i><i style="--d:0.25s"></i><i style="--d:0.5s"></i><i style="--d:0.75s"></i><i style="--d:1s"></i>
+    </div>
+    <span class="foot-word">Cadence</span>
+  </div>
+</footer>
+
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
